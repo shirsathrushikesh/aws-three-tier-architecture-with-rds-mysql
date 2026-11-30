@@ -88,9 +88,9 @@ Internet -> Internet-facing Application Load Balancer -> Web Tier -> Internal Ap
 
 
 
-| Subnet | CIDR | Availability Zone |
+|       Subnet       |     CIDR    | Availability Zone |
 
-|---|---|---|
+|--------------------|-------------|-------------------|
 
 | Public-Subnet-AZ-1 | 10.0.0.0/24 | ap-south-1a |
 
