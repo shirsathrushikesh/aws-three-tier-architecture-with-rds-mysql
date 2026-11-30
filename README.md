@@ -14,11 +14,11 @@ The application separates the infrastructure into three layers:
 
 
 
-1\. Web Tier â€“ React frontend served using Nginx.
+1\. Web Tier - React frontend served using Nginx.
 
-2\. Application Tier â€“ Node.js backend managed using PM2.
+2\. Application Tier - Node.js backend managed using PM2.
 
-3\. Database Tier â€“ Amazon RDS for MySQL with Multi-AZ deployment.
+3\. Database Tier - Amazon RDS for MySQL with Multi-AZ deployment.
 
 
 
@@ -26,7 +26,7 @@ The application separates the infrastructure into three layers:
 
 
 
-Internet â†’ Internet-facing Application Load Balancer â†’ Web Tier â†’ Internal Application Load Balancer â†’ Application Tier â†’ Amazon RDS for MySQL.
+Internet -> Internet-facing Application Load Balancer -> Web Tier -> Internal Application Load Balancer -> Application Tier -> Amazon RDS for MySQL.
 
 
 
