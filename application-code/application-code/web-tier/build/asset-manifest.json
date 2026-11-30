@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "./static/css/main.b20b6ac4.css",
+    "main.js": "./static/js/main.87da2f23.js",
+    "static/js/453.a2673e29.chunk.js": "./static/js/453.a2673e29.chunk.js",
+    "static/media/3TierArch.png": "./static/media/3TierArch.5da12083dd7a87cb65f7.png",
+    "index.html": "./index.html",
+    "main.b20b6ac4.css.map": "./static/css/main.b20b6ac4.css.map",
+    "main.87da2f23.js.map": "./static/js/main.87da2f23.js.map",
+    "453.a2673e29.chunk.js.map": "./static/js/453.a2673e29.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b20b6ac4.css",
+    "static/js/main.87da2f23.js"
+  ]
+}

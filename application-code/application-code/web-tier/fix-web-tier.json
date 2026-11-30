@@ -1,0 +1,16 @@
+{
+    "Parameters":  {
+                       "commands":  [
+                                        "aws s3 cp s3://rushi-aws-three-tier-web-app/web-tier-updated/index.html /home/ssm-user/web-tier/build/index.html --region ap-south-1",
+                                        "sudo chmod 644 /home/ssm-user/web-tier/build/index.html",
+                                        "grep -o \u0027main[^\" ]*\\.js\u0027 /home/ssm-user/web-tier/build/index.html",
+                                        "sudo nginx -t",
+                                        "sudo systemctl reload nginx"
+                                    ]
+                   },
+    "DocumentName":  "AWS-RunShellScript",
+    "InstanceIds":  [
+                        "i-06d9bb38783f346e8",
+                        "i-0eccf123199ad0fcd"
+                    ]
+}
