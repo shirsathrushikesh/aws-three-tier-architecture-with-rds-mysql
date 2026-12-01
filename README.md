@@ -14,7 +14,7 @@ The application is divided into three layers:
 
 Internet → Internet-facing Application Load Balancer → Web Tier → Internal Application Load Balancer → Application Tier → Amazon RDS for MySQL
 
-![Three-Tier Architecture](screenshots/1%20Architecture%20Diagram%20Homepage.png)
+
 
 ## AWS Services Used
 
@@ -35,46 +35,46 @@ Internet → Internet-facing Application Load Balancer → Web Tier → Internal
 
 ## Step 1: Create the VPC and Subnets
 
-**Region:** Asia Pacific (Mumbai) — `ap-south-1`  
-**VPC Name:** `awsthreetierworkshop`  
+**Region:** Asia Pacific (Mumbai) — `ap-south-1`
+**VPC Name:** `awsthreetierworkshop`
 **VPC CIDR:** `10.0.0.0/16`
 
 I created a custom VPC and divided it into public, private application, and private database subnets across two Availability Zones.
 
-| Subnet | CIDR | Availability Zone |
-|---|---|---|
-| Public-Subnet-AZ-1 | `10.0.0.0/24` | `ap-south-1a` |
-| Public-Subnet-AZ2 | `10.0.1.0/24` | `ap-south-1b` |
-| Private-Subnet-AZ1 | `10.0.2.0/24` | `ap-south-1a` |
-| Private-Subnet-AZ2 | `10.0.3.0/24` | `ap-south-1b` |
-| Private-DB-Subnet-AZ1 | `10.0.4.0/24` | `ap-south-1a` |
-| Private-DB-Subnet-AZ2 | `10.0.5.0/24` | `ap-south-1b` |
+| Subnet                | CIDR          | Availability Zone |
+| --------------------- | ------------- | ----------------- |
+| Public-Subnet-AZ-1    | `10.0.0.0/24` | `ap-south-1a`     |
+| Public-Subnet-AZ2     | `10.0.1.0/24` | `ap-south-1b`     |
+| Private-Subnet-AZ1    | `10.0.2.0/24` | `ap-south-1a`     |
+| Private-Subnet-AZ2    | `10.0.3.0/24` | `ap-south-1b`     |
+| Private-DB-Subnet-AZ1 | `10.0.4.0/24` | `ap-south-1a`     |
+| Private-DB-Subnet-AZ2 | `10.0.5.0/24` | `ap-south-1b`     |
 
-![VPC Configuration](screenshots/VPC.png)
 
-![Subnet Configuration](screenshots/Subnets.png)
+
+
 
 ## Step 2: Configure Internet Connectivity and Routing
 
 I attached an Internet Gateway to the VPC, configured NAT Gateways, and set up route tables and subnet associations to support the required network connectivity.
 
-![Internet Gateway](screenshots/INTERNET%20GATEWAY.png)
 
-![NAT Gateway 1](screenshots/NAT%20GATEWAY%201.png)
 
-![NAT Gateway 2](screenshots/NAT%20GATEWAY%202.png)
 
-![Public Route Table Routes](screenshots/PUBLIC%20RT%20ROUTES.png)
 
-![Public Route Table Subnet Associations](screenshots/PUBLIC%20RT%20SUBNET%20ASSOCIATIONS.png)
 
-![Private Route Table AZ1 Routes](screenshots/PRIVATE%20RT%20AZ1%20ROUTES.png)
 
-![Private Route Table AZ1 Subnet Associations](screenshots/PRIVATE%20RT%20AZ1%20SUBNET%20ASSOCIATIONS.png)
 
-![Private Route Table AZ2 Routes](screenshots/PRIVATE%20RT%20AZ2%20ROUTES.png)
 
-![Private Route Table AZ2 Subnet Associations](screenshots/PRIVATE%20RT%20AZ2%20SUBNET%20ASSOCIATIONS.png)
+
+
+
+
+
+
+
+
+
 
 ## Step 3: Configure Security Groups and IAM
 
@@ -82,7 +82,7 @@ I configured security groups to control traffic between the external load balanc
 
 I also created an EC2 IAM role with the permissions required for instance management and S3 access.
 
-![EC2 IAM Role and Policies](screenshots/EC2%20ROLE%20WITH%20ATTACHED%20POLICIES%20three-tier-ec2-role.png)
+
 
 ## Step 4: Set Up the RDS MySQL Database
 
@@ -93,9 +93,9 @@ I deployed Amazon RDS for MySQL using a Multi-AZ DB instance deployment. The dat
 
 The application uses this database to store and retrieve transaction data.
 
-![RDS Configuration](screenshots/RDS%20CONFIGURATION%20three-tier-mysql-db.png)
 
-![RDS Connectivity and Security](screenshots/RDS%20CONNECTIVITY%20AND%20SECURITY%20three-tier-mysql-db.png)
+
+
 
 ## Step 5: Deploy the Application Tier
 
@@ -103,21 +103,21 @@ I configured the App Tier EC2 instance with the Node.js backend and PM2 process 
 
 ### App Tier Instance and Load Balancer
 
-![App Tier EC2 Instance](screenshots/1.%20EC2%20AppLayer.png)
 
-![Internal Application Load Balancer](screenshots/1.%20Load%20Balancer%20app-tier-internal-lb.png)
 
-![App Tier Target Group](screenshots/1.%20AppTierTargetGroup.png)
+
+
+
 
 ### App Tier AMI, Launch Template, and Auto Scaling
 
 I created an AMI and Launch Template for the App Tier, then configured its Auto Scaling Group.
 
-![App Tier AMI](screenshots/1.%20AMI%20AppTierImage.png)
 
-![App Tier Launch Template](screenshots/1.%20AppTierLaunchTemplate.png)
 
-![App Tier Auto Scaling Group](screenshots/1.%20AppTierASG.png)
+
+
+
 
 ## Step 6: Deploy the Web Tier
 
@@ -125,27 +125,27 @@ I configured the Web Tier with the React frontend and Nginx. The internet-facing
 
 ### Web Tier Instance and External Load Balancer
 
-![Web Tier EC2 Instance](screenshots/2.%20EC2%20WebLayer.png)
 
-![External Application Load Balancer](screenshots/2.%20Load%20Balancer%20web-tier-external-lb.png)
 
-![Web Tier Target Group](screenshots/2.%20WebTierTargetGroup.png)
+
+
+
 
 ### Web Tier AMI, Launch Template, and Auto Scaling
 
 I created an AMI and Launch Template for the Web Tier and configured its Auto Scaling Group.
 
-![Web Tier AMI](screenshots/2.%20AMI%20WebTierImage.png)
 
-![Web Tier Launch Template](screenshots/2.%20WebTierLaunchTemplate.png)
 
-![Web Tier Auto Scaling Group](screenshots/2.%20WebTierASG.png)
+
+
+
 
 ## Step 7: Use Amazon S3 for Application Files
 
 I used Amazon S3 to store application files and support frontend deployment.
 
-![S3 Bucket](screenshots/S3%20BUCKETS%20rushi-aws-three-tier-web-app.png)
+
 
 ## Step 8: Test and Verify the Application
 
@@ -180,6 +180,6 @@ This project provided hands-on experience with:
 
 ## Author
 
-**Rushikesh Shirsath**
+# **Rushikesh Shirsath**
 
 This repository documents my hands-on AWS three-tier architecture implementation and learning.
