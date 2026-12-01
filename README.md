@@ -72,11 +72,13 @@ I attached an Internet Gateway to the VPC, configured NAT Gateways, and set up r
 
 
 
-**Private Route Tables**
+**Private Route Table — AZ1**
 
 
 
 
+
+**Private Route Table — AZ2**
 
 
 
