@@ -213,8 +213,5 @@ This project provided hands-on experience with:
 - Cloud infrastructure troubleshooting
 
 ## Author
-
 # **Rushikesh Shirsath**
-
-
 This repository documents my hands-on AWS three-tier architecture implementation and learning.
