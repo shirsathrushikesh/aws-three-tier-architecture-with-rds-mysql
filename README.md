@@ -184,7 +184,7 @@ I used Amazon S3 to store application files and support frontend deployment.
 
 I tested the deployed application and database interaction, and worked through application, connectivity, and deployment issues during implementation.
 
-![Application Homepage](<1 Architecture Diagram Homepage.png>)
+![Database Demo Working Homepage](<2 DB DEMO Working Homepage.png>)
 
 ### Step 9: Troubleshooting and Cleanup
 
